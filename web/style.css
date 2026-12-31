@@ -1,0 +1,18 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 12px; }
+[hidden] { display: none !important; }
+#badge { padding: 10px 12px; border-radius: 8px; font-weight: 600; color: #fff; background: #555; }
+#badge.good { background: #1b7f3b; }
+#badge.warn { background: #9a6200; }
+#badge.bad { background: #b3261e; }
+#net { color: #b3261e; margin: 6px 0; }
+#net:empty { display: none; }
+#map { height: 55vh; min-height: 260px; margin: 8px 0; border-radius: 8px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+dt { opacity: .7; }
+dd { margin: 0; font-variant-numeric: tabular-nums; }
+input, button, #open { font: inherit; padding: 10px 14px; border-radius: 8px; border: 1px solid #888; }
+#form { display: flex; gap: 8px; }
+#key { flex: 1; min-width: 0; }
+#open { display: block; text-align: center; background: #1565c0; color: #fff; border: 0; text-decoration: none; margin-bottom: 8px; }

@@ -1,0 +1,55 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.10.2 }
+
+      - name: Dashboard tests
+        run: node --test tests/status.test.js
+
+      - name: Android tests and release build
+        run: gradle -p android testReleaseUnitTest assembleRelease
+
+      - name: Sign APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk CarTracker-unsigned.apk
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ks.p12"
+          else
+            echo "::warning::No KEYSTORE_B64 secret: signing with a one-off key (uninstall before updating)"
+            export KEYSTORE_PASSWORD=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$RUNNER_TEMP/ks.p12" -storetype PKCS12 -alias cartracker \
+              -keyalg RSA -keysize 3072 -validity 10000 -dname CN=CarTracker \
+              -storepass:env KEYSTORE_PASSWORD -keypass:env KEYSTORE_PASSWORD
+          fi
+          "$BT/zipalign" -f -p 4 CarTracker-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/ks.p12" --ks-pass env:KEYSTORE_PASSWORD --out CarTracker.apk aligned.apk
+          "$BT/apksigner" verify --print-certs CarTracker.apk
+          "$BT/aapt2" dump badging CarTracker.apk | grep -E "^package|SdkVersion|targetSdk"
+
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${{ github.run_number }}" CarTracker.apk CarTracker-unsigned.apk --title "CarTracker build ${{ github.run_number }}" --notes "Install CarTracker.apk on the vehicle phone."
+
+      - name: Publish dashboard to gh-pages
+        run: |
+          cd web && touch .nojekyll && git init -q -b gh-pages
+          git config user.name github-actions && git config user.email actions@users.noreply.github.com
+          git add -A && git commit -qm "dashboard ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
