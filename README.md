@@ -14,8 +14,9 @@ Android phone ──HTTPS every 30 s──▶ Supabase (2 RPC functions, 1 row) 
 | `tests/` | Dashboard unit and browser tests |
 
 ## Install on the vehicle phone
-1. Download `CarTracker-1.0.apk` from release **build-1** and install it (allow "install unknown apps").
-   APKs from other builds are signed with a different key unless the signing secrets below are set.
+1. Install your privately signed `CarTracker.apk`, kept with its signing key (allow "install unknown apps").
+   `CarTracker.apk` on the **Releases** page also works, but is signed with a one-off key unless the signing
+   secrets below are set, so switching between builds needs an uninstall.
 2. Open CarTracker, paste the **setup code**, then tap buttons 1 to 5 in order. In step 3 choose **Allow all the time**.
 3. Xiaomi / HyperOS settings (menu names vary by version):
    - Settings → Apps → Manage apps → CarTracker → **Autostart: on**
