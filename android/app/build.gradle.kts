@@ -11,9 +11,9 @@ android {
         applicationId = "com.cartracker"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
-        // Both values are public by design. Per-device secrets are entered on the phone.
+        versionCode = 2
+        versionName = "1.1"
+        // Both values are public by design. The device secret is added after the build.
         buildConfigField("String", "SUPABASE_URL", "\"https://bqfajpftoltnlmnswyqd.supabase.co\"")
         buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable_h8wBkM92aRg9HW94_Kco2g_yPziKY0a\"")
     }

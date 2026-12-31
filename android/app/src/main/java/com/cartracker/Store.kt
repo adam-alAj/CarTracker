@@ -1,15 +1,16 @@
 package com.cartracker
 
 import android.content.Context
+import java.io.IOException
 
-/** Credentials live in app-private storage; backups are disabled in the manifest. */
+/**
+ * The setup code is packed into the APK as assets/setup.txt after the build
+ * (tools/embed_setup.sh), so it is never in the source repository or CI output.
+ */
 object Store {
-    private fun prefs(c: Context) = c.getSharedPreferences("cartracker", Context.MODE_PRIVATE)
-
-    fun credentials(c: Context): Credentials? =
-        prefs(c).getString("code", null)?.let(Credentials::parse)
-
-    fun save(c: Context, code: String) {
-        prefs(c).edit().putString("code", code.trim()).apply()
+    fun credentials(c: Context): Credentials? = try {
+        c.assets.open("setup.txt").bufferedReader().use { Credentials.parse(it.readText()) }
+    } catch (e: IOException) {
+        null
     }
 }

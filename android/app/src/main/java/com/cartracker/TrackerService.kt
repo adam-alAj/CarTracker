@@ -5,7 +5,6 @@ import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -23,6 +22,7 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.os.PowerManager
 import android.os.SystemClock
+import android.util.Log
 import java.net.HttpURLConnection
 import java.net.URL
 import java.text.DateFormat
@@ -144,6 +144,8 @@ class TrackerService : Service(), LocationListener {
             else -> "server error $status"
         }
         val since = lastSuccess?.let { " · last OK " + DateFormat.getTimeInstance().format(Date(it)) } ?: ""
+        // adb logcat -s CarTracker
+        Log.i(TAG, "$gps · $server")
         getSystemService(NotificationManager::class.java).notify(1, notification("$gps · $server$since"))
         return status != 401 && status != 403
     }
@@ -185,11 +187,6 @@ class TrackerService : Service(), LocationListener {
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setContentIntent(
-                PendingIntent.getActivity(
-                    this, 0, Intent(this, SetupActivity::class.java), PendingIntent.FLAG_IMMUTABLE
-                )
-            )
             .build()
 
     override fun onDestroy() {
@@ -203,6 +200,7 @@ class TrackerService : Service(), LocationListener {
     }
 
     companion object {
+        const val TAG = "CarTracker"
         private const val CHANNEL = "tracking"
         private const val INTERVAL_MS = 30_000L
         private const val REJECTED_INTERVAL_MS = 300_000L
