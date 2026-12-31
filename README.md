@@ -14,7 +14,8 @@ Android phone ──HTTPS every 30 s──▶ Supabase (2 RPC functions, 1 row) 
 | `tests/` | Dashboard unit and browser tests |
 
 ## Install on the vehicle phone
-1. Download `CarTracker.apk` from the repository's **Releases** page and install it (allow "install unknown apps").
+1. Download `CarTracker-1.0.apk` from release **build-1** and install it (allow "install unknown apps").
+   APKs from other builds are signed with a different key unless the signing secrets below are set.
 2. Open CarTracker, paste the **setup code**, then tap buttons 1 to 5 in order. In step 3 choose **Allow all the time**.
 3. Xiaomi / HyperOS settings (menu names vary by version):
    - Settings → Apps → Manage apps → CarTracker → **Autostart: on**
@@ -27,7 +28,7 @@ The notification shows GPS state, send result and time of the last successful se
 Android and Xiaomi can still stop background apps; uninterrupted operation is not guaranteed.
 
 ## Dashboard
-Open `https://<user>.github.io/CarTracker/` and enter the dashboard access key, or open
+Open `https://adam-alaj.github.io/CarTracker/` and enter the dashboard access key, or open
 `…/CarTracker/#k=<key>` once. The key is remembered in that browser; "Forget access key" removes it.
 
 | Badge | Meaning |
@@ -61,7 +62,7 @@ base64 -w0 ct.p12        # secret KEYSTORE_B64
 
 ## Build, test, deploy
 Pushing to `main` runs the tests, builds the APK into a Release and publishes `web/` to the `gh-pages` branch
-(Settings → Pages → Deploy from branch → `gh-pages`, if not already on).
+(first time only: Settings → Pages → Deploy from a branch → `gh-pages` → `/ (root)`).
 Locally: `gradle -p android testReleaseUnitTest assembleRelease` (JDK 17, Android SDK 35),
 `node --test tests/status.test.js`, `node tests/dashboard.e2e.js` (needs Playwright).
 
