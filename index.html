@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src https://bqfajpftoltnlmnswyqd.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>CarTracker</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="login" hidden>
+    <h1>CarTracker</h1>
+    <form id="form">
+      <input id="key" type="password" placeholder="Dashboard access key" autocomplete="current-password" required>
+      <button type="submit">View</button>
+    </form>
+    <p id="login-error" role="alert"></p>
+  </main>
+  <main id="app" hidden>
+    <div id="badge" role="status">Loading</div>
+    <p id="net" role="alert"></p>
+    <div id="map"></div>
+    <dl>
+      <dt>Latitude</dt><dd id="lat">—</dd>
+      <dt>Longitude</dt><dd id="lon">—</dd>
+      <dt>Speed</dt><dd id="speed">—</dd>
+      <dt>Accuracy</dt><dd id="accuracy">—</dd>
+      <dt>GPS fix</dt><dd id="fix">—</dd>
+      <dt>Last server update</dt><dd id="contact">—</dd>
+    </dl>
+    <a id="open" target="_blank" rel="noopener noreferrer" hidden>Open in maps</a>
+    <button id="forget" type="button">Forget access key</button>
+  </main>
+  <script src="vendor/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="status.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
